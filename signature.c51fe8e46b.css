@@ -1,0 +1,20 @@
+footer.signature{display:block;position:relative;width:min(92%,1180px);margin:clamp(58px,9vw,135px) auto 0;border:0;padding:0 0 20px;color:#424245;background:white;font:clamp(16px,1.87vw,24px)/1 I}
+.signature .signatureRow{position:absolute;top:8%;left:1%;z-index:1;display:flex;gap:0}
+.signature .signatureRow a{margin:0;display:inline-flex;gap:.21em;align-items:center;justify-content:center;height:2.35em;padding:0 .77em;border:1.5px solid #e9e9ec;border-radius:99px;color:inherit;background:#fff;text-decoration:none;transition:background .22s,color .22s,transform .22s}
+.signatureRow a svg{width:1.05em;height:1.05em}
+.signature .signatureRow a:nth-child(n+3){width:2.48em;padding:0}
+.signature .signatureRow a:hover,.signature .signatureRow a:focus-visible{background:#003dcc;color:white;transform:translateY(-3px)}
+.signature .mark{display:block;position:relative;width:100%;margin:0;isolation:isolate}
+.mark>svg,.mark canvas,.mark:after{width:100%;display:block;aspect-ratio:1000/312}
+.mark canvas,.mark:after{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.mark:has(canvas[style])>svg{visibility:hidden}
+.mark:after{content:'';background:radial-gradient(ellipse 15% 85% at var(--reflection,50%) 46%,#fff9,transparent)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.mark:hover:after{opacity:1}}
+.signature .colophon{text-align:center;color:#747477;font:clamp(12px,1.35vw,17px)/1.45 I;margin-top:.48em;text-wrap:balance}
+.colophon span{color:#aaa}
+@media(max-width:900px){.signature .signatureRow{position:relative;top:auto;left:auto;margin:0 0 12px}.signature .signatureRow a{height:44px}.signature .signatureRow a:nth-child(n+3){width:44px}.signature .colophon{margin-top:13px}}
+.mark canvas{filter:blur(.42px)}.signature .colophon{font-weight:400}.signature .mark{aspect-ratio:1000/312}.signature .mark>svg{height:auto}
+footer.signature{width:min(72%,790px);margin-top:clamp(38px,5vw,74px);font-size:clamp(15px,1.4vw,18px)}
+.signature .colophon{font-size:13px;margin-top:12px}
+@media(max-width:900px){footer.signature{width:82%}.signature .signatureRow{justify-content:center}}
+@media(max-width:390px){footer.signature{width:90%;font-size:14px}}

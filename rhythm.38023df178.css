@@ -1,0 +1,41 @@
+:root{
+ --measure:min(1100px,89%);
+ --section:clamp(64px,8.5vw,112px);
+ --gutter:clamp(24px,5vw,64px);
+ --leading:clamp(18px,1.55vw,22px);
+ --subtitle:clamp(32px,4vw,56px);
+}
+main :is(h1,h2,h3,h4,figcaption,dt,summary,.eyeline,.fTitle){text-wrap:balance}
+main :is(p,small,dd,li,blockquote){text-wrap:pretty}
+#work,.measure,#story-text,.personal main:has(.folio){width:var(--measure)}
+.chapter .measure>section,.chapter .protocol{margin-block:var(--section)}
+#story-text section{margin-top:var(--section)}
+.chapter .measure h2,#story-text section h2{font-size:var(--subtitle);line-height:1.07;letter-spacing:-.045em;margin-bottom:.45em}
+.chapter .measure .projectIntro h2{font-size:clamp(26px,2.5vw,32px)}
+.chapter .measure p,.personal main .shore :is(.origins p,.together p,.pathNote,.wonderings p){
+ font-size:var(--leading);line-height:1.5;letter-spacing:-.012em
+}
+.measure :is(.investigate,.projectIntro),.choicesMade>div,.origins{column-gap:var(--gutter)}
+.origins{grid-template-columns:1.3fr 1fr}
+.chapter .measure .investigate,.chapter .measure .projectIntro{column-gap:var(--gutter)}
+#work .caption{margin:20px 0 8px}
+#work .pair .caption{gap:6px}
+#work article p,.labShelf p{line-height:1.42}
+#work .pair,#work .labShelf,.folio .fEnd{margin-top:var(--section)}
+#story-text .curiosity .scriptLine,.sundown button .scriptLine{position:static;transform:none;color:inherit;display:block}
+#story-text .curiosity .scriptLine{width:100%}
+#story-text .curiosity span{width:min(84%,780px);margin:-.24em 0 0 auto}
+.sundown button .scriptLine{width:clamp(128px,14vw,210px)}
+.sundown button .inkArrow{margin-top:-.25em}
+.prints span{letter-spacing:-.01em}
+@media(max-width:750px){
+ .origins{grid-template-columns:1fr}
+ .chapter .measure .investigate,.chapter .measure .projectIntro,.choicesMade>div{row-gap:24px}
+ #work .caption{margin-top:16px}
+ #story-text .curiosity span{width:100%;margin:.15em auto 0}
+ .chapterHead h1{font-size:clamp(32px,8.6vw,54px)}
+}
+@media(max-width:420px){
+ .chapterHead .eyeline{font-size:12px;letter-spacing:.035em;width:96%}
+ .chapter .measure .projectIntro>div+div p{font-size:20px}
+}

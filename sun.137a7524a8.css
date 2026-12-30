@@ -1,0 +1,80 @@
+:root{--cream:#fffaf0;--yellow:#ffcd29;--black:#262017;--gold:#825600;--b:var(--black);--bg:var(--cream);--wake:0px;--accent:var(--gold);--soft:#fcf3dd}
+html,body,.book,.personal,.cs,footer.signature{background:var(--cream);color:var(--black)}
+html{scroll-behavior:smooth}
+.book.personal{--tone:var(--gold);--blue:var(--gold);--paper:#fff2c9}
+::selection{background:#ffdf6c;color:#181410}
+:focus-visible{outline-color:#9e6900}
+header.mast,.book header.mast{position:fixed;top:22px;left:50%;transform:translateX(-50%);display:flex;width:min(1050px,91%);justify-content:space-between;align-items:center;backdrop-filter:none;background:none;border:none;padding:0;pointer-events:none;z-index:25}
+header.mast>*,.mast nav{pointer-events:auto}
+.mast nav,.mast .nav-links{display:flex;align-items:center;width:auto;flex-wrap:nowrap;background:#fffaf0e8;backdrop-filter:blur(16px);border:1px solid #47310e20;border-radius:44px;padding:4px;gap:1px;box-shadow:0 3px 12px #47310e08}
+.mast .logo,.book .mast .nav-brand,.mast nav :is(a,button),.book .mast .nav-link{display:inline-flex;align-items:center;justify-content:center;background:transparent;gap:6px;letter-spacing:-.4px;color:var(--black);font:18px A;padding:9px 15px;border:none;border-radius:38px;backdrop-filter:none;white-space:nowrap;text-decoration:none}
+.mast .logo,.book .mast .nav-brand{padding:4px 13px 4px 5px;font:700 29px A;letter-spacing:-2px;background:#fffaf0ed}
+.mast nav svg{width:19px;height:19px;transition:transform .35s}
+.mast .sun{width:39px;height:39px;transition:transform .6s}
+.mast :hover>.sun{transform:rotate(30deg)}
+.mast nav :hover>svg{transform:rotate(-12deg) translateY(-1px)}
+.mast nav :is(a,button):hover,.book .mast .nav-link:hover{background:#ffebaa;color:#211700}
+.mast nav button.on,.book .mast .nav-link.active{background:var(--yellow);color:#201909}
+.hero .intro{top:29%}
+.hero .tabs{width:min(950px,94%)}
+.hero .tabs button{position:relative;isolation:isolate;color:#726b60;font-size:15px;padding:10px 4px;letter-spacing:.055em}
+.hero .tabs button:before{content:'';position:absolute;inset:55% 0 14%;transform:rotate(-2deg) scaleX(0);transform-origin:left;z-index:-1;background:var(--yellow);border-radius:20% 8%;transition:transform .3s}
+.hero .tabs button:is(.on,:hover){color:#221d15}
+.hero .tabs button:is(.on,:hover):before{transform:rotate(-2deg) scaleX(1)}
+.hero h1{font:clamp(37px,4.25vw,62px)/.98 A;letter-spacing:-.044em;max-width:min(900px,86%);margin:52px auto 0;text-wrap:balance}
+.hero .message{width:100%;position:relative}
+.scriptLine{position:absolute;pointer-events:none;width:min(62vw,900px);top:100%;left:56%;color:#f6bc05;transform:translate(-38%,-28%) rotate(-12deg);translate:0 var(--wake)}
+.scriptLine svg{display:block;width:100%;height:auto;overflow:visible}
+.scriptLine path{stroke-dasharray:1.01;animation:pen .34s ease-out backwards;animation-delay:calc(.07s + var(--n)*1s / var(--count))}
+@keyframes pen{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+.hero .down{bottom:6%;color:#665f53;font-size:14px}
+.hero .down:before{content:'↓';background:var(--yellow);border:none;width:31px;height:39px;line-height:36px;border-radius:50% 50% 55% 55%}
+.cover>div,.lab>div{translate:0 calc(var(--wake)*.45)}
+.etch{translate:0 var(--wake)}
+.etch.second{translate:0 calc(var(--wake)*-1)}
+.lab,.paper,.bioIntro a{background-color:#fff2c8}
+.lab div,.bioIntro i,.bioIntro a span,.tools h2,.paper,.personal main a{color:var(--gold)}
+.tools #saveArt,.signature .signatureRow a:hover,.signature .signatureRow a:focus-visible,article figure:after,article a:hover .cover:after{background:var(--yellow);color:var(--black)}
+.tools button,.choices button{color:#362a16;background:transparent}
+.tools button:hover,.choices button[aria-pressed=true]{color:var(--gold);background:#fff1bb}
+.tools input{accent-color:#a47200}
+.signature .signatureRow a{background:#fffcf5;border-color:#e7dfca}
+.signature .colophon{color:#706856}
+.caption strong,article a:hover h2,footer a{color:var(--gold)}
+#honey{position:fixed;left:0;top:0;z-index:99999;pointer-events:none;display:none;width:26px;height:30px;filter:drop-shadow(1px 2px 1px #51330024)}
+#honey svg{transition:transform .22s;transform-origin:3px 2px}
+#honey.happy svg{transform:rotate(-16deg) scale(1.2)}
+@media(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
+.hasHoney #honey{display:block}.hasHoney body:not(.quiet),.hasHoney body:not(.quiet) *:not(input,textarea,dialog,dialog *){cursor:none!important}
+}
+.ripple{position:fixed;pointer-events:none;z-index:99998;border:2px solid #eab000;width:16px;height:16px;border-radius:50%;animation:rings .62s ease-out forwards}
+@keyframes rings{from{transform:translate(-50%,-50%) scale(.4)}to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+@media(max-height:800px){.hero .intro{top:25%}.hero h1{margin-top:30px;font-size:clamp(32px,4vw,51px)}.scriptLine{width:min(58vw,94vh)}}
+@media(max-width:930px){.hero .tabs button{font-size:12px;letter-spacing:.025em}.hero h1{max-width:88%}.scriptLine{width:75%;left:50%;transform:translate(-45%,-14%) rotate(-11deg)}}
+@media(max-width:750px){
+ header.mast,.book header.mast{width:95%;top:13px}
+ .mast .sun{width:27px;height:27px}
+ .mast .logo,.book .mast .nav-brand{font-size:21px;gap:3px;padding:4px;letter-spacing:-1.5px}
+ .mast nav :is(a,button),.book .mast .nav-link{font-size:15px;gap:3px;padding:10px 8px}
+ .mast nav svg{width:15px;height:15px}
+ .hero .tabs{max-width:420px;justify-content:center;flex-wrap:wrap;gap:0 12px}
+ .hero .intro{top:23%}
+ .hero h1{font-size:clamp(28px,8vw,40px);max-width:92%;margin-top:30px;line-height:1.02}
+ .scriptLine{width:94%;left:50%;transform:translate(-50%,0) rotate(-12deg)}
+ .hero .tabs button{font-size:11px;padding:10px 1px}
+}
+@media(max-width:500px){
+ .mast nav :is(a,button),.book .mast .nav-link{padding:8px 7px;flex-direction:column;font-size:13px;min-width:53px;border-radius:18px}
+ .mast nav,.mast .nav-links{border-radius:22px;padding:3px}
+ .mast nav svg{width:17px;height:17px}
+ .hero .tabs{max-width:365px;gap:0 10px}
+ .hero .tabs button{font-size:10.5px}
+}
+@media(max-width:365px){.mast nav :is(a,button),.book .mast .nav-link{min-width:46px;font-size:12px}.hero .tabs button{font-size:9px}}
+@media(max-height:690px){.hero .intro{top:20%}.hero h1{margin-top:19px;font-size:clamp(25px,7.5vw,40px)}.hero .down{bottom:3%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scriptLine path{animation:none}}
+.scriptLine path:nth-child(3n+1){translate:0 calc(var(--wake)*.15)}
+.scriptLine path:nth-child(3n+2){translate:0 calc(var(--wake)*.25)}
+.cover>div{transform-origin:50% 50%;scale:1 calc(1 + var(--stretch,0))}
+@media(max-width:650px){.hero h1{font-size:clamp(24px,7.8vw,39px)}}
+@media(max-width:420px) and (max-height:690px){.hero h1{font-size:7.25vw}.hero .intro{top:19%}}

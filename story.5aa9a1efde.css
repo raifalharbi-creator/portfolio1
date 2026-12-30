@@ -1,0 +1,76 @@
+.book.personal main:has(.shore){width:100%;max-width:none;padding:0}
+.shore{background:var(--cream);text-align:left}
+.sundown{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 8vw 12svh;background:#774739;color:var(--cream)}
+.sundown:before,.sundown:after{content:"";position:absolute;inset:-24px;z-index:-1}
+.sundown:before{background:url(pacific.webp) 54% 50%/cover;filter:blur(clamp(8px,1vw,17px))}
+.sundown:after{background:linear-gradient(to top,#27150ccd,transparent 48%),linear-gradient(30deg,#23131275,transparent 55%)}
+.shore .sundown h1{font:normal clamp(50px,10vw,170px)/1 A,serif;letter-spacing:-.065em;margin:0 0 .12em;color:inherit;text-align:left}
+.sundown button{padding:4px 0;background:none;border:none;font:normal clamp(25px,2.6vw,44px)/1.2 I;color:var(--yellow);transform:rotate(-5deg)}
+@media(max-aspect-ratio:1/1){.sundown:before{background-position:61% center}.shore .sundown h1{font-size:14vw}}
+#story-text{width:min(86%,1080px);margin:auto;color:var(--black);padding:clamp(112px,12vw,180px) 0 8vw}
+#story-text section{margin-top:clamp(95px,12vw,180px)}
+#story-text button{border:0;background:none;color:inherit;text-align:left;padding:0}
+#story-text h2{font:normal clamp(35px,4.1vw,62px)/1 A;letter-spacing:-.052em;margin:0 0 .82em;text-wrap:balance}
+.curiosity{text-align:center}
+#story-text .curiosity h2{font-size:min(5.65vw,70px);margin:0;line-height:1.03}
+.curiosity span{display:block;color:#915b00;font:normal min(5.6vw,76px)/1 I;transform:rotate(-7deg);margin:-.32em 0 0 16%;letter-spacing:-.045em}
+.origins{display:grid;grid-template-columns:52% 40%;gap:0 8%;align-items:center}
+.personal main .origins p{font:normal clamp(18px,1.7vw,24px)/1.38 I;letter-spacing:-.022em;color:inherit;text-wrap:pretty;margin:1em 0 0}
+#story-text .prints{width:76%;aspect-ratio:1/1.16;position:relative;justify-self:center}
+.prints span{position:absolute;inset:0;background:#fffef9;box-shadow:0 3px 14px #412e1629;padding:4%;transform:rotate(var(--turn));font:normal clamp(16px,1.6vw,24px)/1.45 I;text-align:center;transition:transform .35s}
+.prints:hover span:last-child{transform:rotate(-2deg) translateY(-3%)}
+.origins output{grid-column:2;text-align:center;margin-top:28px;font:16px I;color:#705e45}
+.routeInk{display:grid;grid-template-columns:repeat(4,1fr);margin-top:55px}
+#story-text .routeInk button{display:flex;flex-direction:column;gap:14px;position:relative;padding:0 15px 0 0}
+.routeInk button:before{content:'';position:absolute;top:30px;left:0;width:100%;border-top:1px dashed #a88f62}
+.routeInk button:last-child:before{display:none}
+.routeInk svg,.desk svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.routeInk svg{position:relative;width:60px;padding:11px;background:var(--cream);border-radius:50%;transition:.3s}
+.routeInk button:is(:hover,[aria-pressed=true]) svg{background:var(--yellow);transform:rotate(-9deg)}
+.routeInk strong{font:normal clamp(22px,2.1vw,30px)/1.03 A;letter-spacing:-.04em;text-wrap:balance}
+.routeInk span{font:normal 18px/1.28 I;color:#835a12;text-wrap:balance}
+.desk{display:grid;grid-template-columns:repeat(3,1fr);gap:45px 6%;margin:70px 2% 0}
+.desk figure{margin:0;text-align:center;transform:rotate(var(--tilt));transition:.4s}
+.desk figure:hover{transform:rotate(0) scale(1.06)}
+.desk figure div{aspect-ratio:1.44;display:grid;place-items:center;overflow:hidden;background:#f8cc4c}
+.desk img{width:100%;height:100%;object-fit:cover;min-height:0}
+.desk b{font:normal clamp(58px,7vw,100px) Naskh}
+.desk svg{stroke-width:.6;color:var(--cream);background:#293930;width:100%;height:100%}
+.desk figcaption{font:normal clamp(16px,1.4vw,19px)/1.25 I;margin-top:10px}
+.now{display:flex;justify-content:space-between;gap:5%}
+.now dl{display:grid;grid-template-columns:auto 1fr;gap:16px 24px;font:normal clamp(18px,2vw,26px)/1.25 I;margin:0}
+.now dt{font:1.1em/1.2 A;color:#805609}
+.now dd{margin:0;text-wrap:balance}
+@media(max-width:740px){
+.origins,.now{display:block}
+#story-text .prints{display:block;margin:58px auto 0;width:min(69%,280px)}
+.origins output{display:block}
+.routeInk{grid-template-columns:1fr;margin-top:0}
+#story-text .routeInk button{display:grid;grid-template-columns:60px 1fr;gap:4px 16px;padding:14px 0}
+.routeInk svg{grid-row:span 2}
+.routeInk button:before{left:30px;top:40px;height:100%;width:0;border-left:1px dashed #a88f62;border-top:none}
+.desk{grid-template-columns:repeat(2,1fr);margin-top:42px;gap:32px 8%}
+.now dl{gap:16px}
+#story-text .curiosity h2{font-size:8.2vw}
+.curiosity br{display:none}
+.curiosity span{font-size:7.2vw;margin:-.14em 0 0}
+}
+@media(prefers-reduced-motion:reduce){#story-text *{transition:none;animation:none}}
+.prints span img{width:100%;height:86%;object-fit:cover}
+.prints span img[src$="jeddah.jpg"]{object-position:center 67%}
+.prints span{animation:turnPaper .38s ease}
+@keyframes turnPaper{from{translate:8px -8px;opacity:.68}}
+.personal main .together{max-width:780px;margin-left:auto}
+.personal main .shore .together p,.personal main .shore .pathNote,.personal main .wonderings p{font:clamp(19px,1.7vw,24px)/1.45 I;letter-spacing:-.025em;margin:18px 0;max-width:760px;color:var(--black)}
+.personal main .shore .pathNote{margin-top:40px}
+.wonderings details{border-block-start:1px solid #cfc6af}
+.wonderings summary{list-style:none;padding:25px 0;font:clamp(21px,2.4vw,32px)/1.22 I;letter-spacing:-.03em;text-wrap:balance}
+.wonderings summary::-webkit-details-marker{display:none}
+.wonderings summary:hover,.wonderings [open] summary{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:.2em}
+.personal main .wonderings p{margin:0 0 30px}
+.wonderings a,.now a{text-underline-offset:4px}
+@media(max-width:750px){.prints span img{height:83%}.personal main .shore .pathNote{margin:16px 0 0}.curiosity span{margin-top:0}.now dl{grid-template-columns:1fr;gap:6px}.now dd{margin-bottom:14px}}
+
+.inkArrow{width:2.5em;margin:.1em auto -1.25em;transition:transform .35s}
+.sundown button:hover .inkArrow{transform:translateY(6px)}
+.wonderings summary span{display:block;max-width:36em}

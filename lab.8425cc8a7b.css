@@ -1,0 +1,64 @@
+@font-face{font-family:Naskh;src:url(NotoNaskhArabic-Bold.woff2)}
+.personal main:has(.folio){width:min(1120px,90%);padding:clamp(115px,13vw,175px) 0 60px}
+.fIntro{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid #32240f55;margin-bottom:32px;padding-bottom:26px}
+.fIntro h1{font:clamp(84px,10vw,148px)/.88 A;letter-spacing:-.08em}
+.fIntro h1:after{content:'.';color:#ffc420}
+.personal .fIntro p{max-width:390px;line-height:1.28;font-size:clamp(19px,1.8vw,25px);color:inherit;text-wrap:pretty;margin:0}
+.folioGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px}
+.print{background:none;border:none;color:inherit;text-align:left;padding:0;min-width:0}
+.artboard{container-type:inline-size;position:relative;display:grid;width:100%;aspect-ratio:4/3;overflow:hidden;isolation:isolate;place-items:center;border-radius:5px}
+.artboard>canvas,.artboard>img,.artboard>svg{display:block;position:absolute;width:100%;height:100%;object-fit:contain;user-select:none}
+.print .artboard>img,.print .artboard>canvas,.print .artboard>svg,.fTitle span{transition:transform .42s ease}
+.print:hover .artboard>:is(canvas,svg,img){transform:scale(1.025)}
+.fMeta,.fEnd,.deskBar span{font:600 12px/1.5 I;letter-spacing:.105em;text-transform:uppercase}
+.fMeta{display:block;margin:18px 0 5px;color:#796548}
+.fTitle{display:flex;justify-content:space-between;font:clamp(26px,3vw,40px)/1.12 A;letter-spacing:-.04em}
+.fTitle span{font:26px I;align-self:center}
+.print:hover .fTitle span{transform:translate(3px,-3px)}
+.fEnd{border-top:1px solid #32240f55;padding:30px 0;margin-top:80px}
+.plate0{background:#f3e8d2}
+.plate0 img{mix-blend-mode:multiply;width:94%;height:94%}
+.plate1{background:#402032;color:#fff}
+.plate2{background:#ffce35}.deskBody .plate2:active{cursor:grabbing}.fText small:empty{display:none}
+.plate4{background:#ff572e;color:#3e1e47;line-height:1}
+.plate4>span{position:absolute;white-space:nowrap;mix-blend-mode:multiply;user-select:none}
+.letterAr{font:36cqw/1 Naskh;color:#fff2cf;top:calc(9cqw + var(--offset,0cqw));mix-blend-mode:normal!important}
+.letterEn{font:30cqw/1 A;letter-spacing:-.09em;top:calc(34cqw - var(--offset,0cqw))}
+.lightDesk{background:var(--cream);color:var(--black);border:none;width:min(1170px,96vw);max-width:none;max-height:94dvh;padding:0 clamp(16px,3vw,42px) 32px;overscroll-behavior:contain;border-radius:12px}
+.lightDesk::backdrop{background:#241a10ad;backdrop-filter:blur(9px)}
+body:has(.lightDesk[open]){overflow:hidden}
+.deskBar,.fNav{display:flex;justify-content:space-between;align-items:center}
+.deskBar{padding:16px 0;position:sticky;top:0;background:var(--cream);z-index:2}
+.deskBody{display:grid;align-items:center;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:4%}
+.deskBody .artboard{touch-action:none;cursor:crosshair}
+.deskBody .plate5,.deskBody .plate2{cursor:grab}
+.deskBody .plate0{cursor:zoom-in}
+.book .fText h2{font-size:clamp(32px,3.7vw,53px);line-height:1;letter-spacing:-.05em}
+.personal main .fText p{font-size:17px;color:inherit;line-height:1.45;margin:16px 0 20px}
+.fTabs{display:flex;flex-wrap:wrap;gap:5px}
+.lightDesk button{font:15px I;color:inherit;border:1px solid #40291930;background:none;border-radius:30px;min-height:41px;padding:7px 13px}
+.lightDesk button:hover,.lightDesk button[aria-pressed=true]{background:#26221d;color:var(--cream)}
+.lightDesk .fPlay{background:var(--yellow);min-width:90px}
+.fText label{display:block;margin:24px 0 15px;font:16px I}
+.fText output{float:right;font-variant-numeric:tabular-nums}
+.fText input{display:block;width:100%;accent-color:#33291a;margin:10px 0;height:26px}
+.fText small{display:block;color:#6b5b48;font:14px/1.4 I;margin:18px 0}
+.fNav{border-top:1px solid #40291938;padding-top:12px}
+.fNav button{border:none;padding-inline:4px}
+.fNav button:hover{color:#705012;background:none;text-decoration:underline}
+@media(max-width:820px){
+.deskBody{grid-template-columns:1fr;gap:22px}
+.lightDesk{width:min(94vw,580px)}
+.fIntro{display:block}
+.personal .fIntro p{margin-top:20px}
+.folioGrid{gap:34px 15px}
+.deskBar span,.fMeta{font-size:11px}
+}
+@media(max-width:620px){.folioGrid{grid-template-columns:1fr}.lightDesk button{font-size:14px;padding:7px 10px}.deskBar{gap:10px}.deskBar button{white-space:nowrap}.fEnd{font-size:11px}}
+.plate0{background:#fcf5e9}
+.plate0 img{mix-blend-mode:normal;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);width:100%;height:100%}
+.letterEn{top:calc(31cqw - var(--offset,0cqw))}
+.fText .fPlay:hover{background:#30291f}
+.lightDesk{overflow:auto}
+@media(max-width:420px){.personal main .fText p{font-size:15px;margin:12px 0}.fText label{margin:15px 0 8px}.deskBody{gap:15px}}
+.personal main:has(.folio){margin-inline:auto}

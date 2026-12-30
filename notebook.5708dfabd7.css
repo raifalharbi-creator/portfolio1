@@ -1,0 +1,17 @@
+.eyebrow,.paper span,.paper small,.tools label{font:14px I;letter-spacing:1.4px;text-transform:uppercase}
+.notebook{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:7%}
+.paper{color:#825600;position:relative;aspect-ratio: .91;display:grid;align-items:center;background:radial-gradient(#c4c9d6 .7px,transparent .8px) center / 20px 20px,#f9f8f0;border:1px solid #e6e3da;box-shadow:0 12px 40px #15244b0c;rotate:-1deg}
+.paper span,.paper small{position:absolute;left:5%;top:4%;font-size:12px}
+.paper small{bottom:4%;top:auto}
+.drawing svg{width:100%}
+.choices{display:flex;gap:10px;margin:24px 0}
+.tools button{font:17px I;cursor:pointer;background:white;border:0;padding:0;color:#16161a}
+.choices button{flex:1;border-radius:8px;color:#454b56;border:1px solid #ddd;padding:3px;max-width:85px}
+.choices button[aria-pressed=true]{color:#825600;background:#fff2bf;border-color:currentColor}
+.choices svg{display:block;width:100%}
+.tools h1{font-size:clamp(46px,5.5vw,72px);margin:14px 0}
+.tools h2{font-size:27px;margin-bottom:7px}
+#legend p{font:16px/1.5 I;min-height:76px}
+.tools input{display:block;width:100%;accent-color:#825600;margin:10px 0 21px;cursor:ew-resize;height:24px}
+.actions{display:flex;align-items:center;justify-content:space-between}
+.tools #saveArt{background:#ffcd29;color:#262017;padding:11px 18px;border-radius:24px}

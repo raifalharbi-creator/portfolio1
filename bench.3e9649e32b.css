@@ -1,0 +1,27 @@
+.folio{margin-inline:auto}
+.fMeta{font-size:14px;letter-spacing:.045em}
+.fText .notes{margin:20px 0}
+.fText .notes summary{font:22px A;letter-spacing:-.03em}
+.fText button,.lightDesk button{min-height:44px}
+.bench{margin-top:90px;padding-top:60px;border-top:1px solid #cfc6ae}
+.bench h2{font-size:clamp(37px,5vw,70px)}
+.benchTabs{display:flex;flex-wrap:wrap;gap:6px;margin:25px 0 30px}
+.bench button{min-height:44px;padding:10px 18px;border-radius:32px;border:1px solid #ccc1aa}
+.bench button:is([aria-pressed=true],:hover),.field button{background:var(--yellow);border-color:transparent;color:var(--black)}
+.benchGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:7%;align-items:center}
+.field{container-type:inline-size;display:grid;place-items:center;aspect-ratio:1.55;background:#173e40;color:#fff7dc;overflow:hidden;border-radius:6px;position:relative}
+.field[data-test="0"],.field[data-test="1"]{touch-action:none}
+.field[data-test="0"] p{font:7.4cqw/1.04 A;width:95%;mask-image:radial-gradient(circle at var(--x) var(--y),black 6%,#0004 32%);user-select:none}
+.field[data-test="1"]{color:#3e122c;background:#fac5ab}
+.field b{font:28cqw Naskh;user-select:none}
+.field[data-test="2"] p{font:5cqw/1.1 I}
+.field[data-test="2"] p[lang]{font:5.6cqw/1.5 Naskh}
+.field[data-test="3"] div{display:flex;align-items:end;width:85%;height:77%;background:repeating-radial-gradient(at 50% 100%,transparent 0 29px,#ffffff33 29px 30px)}
+.field canvas{width:100%}
+.benchGrid label,.benchGrid output{font:16px I;margin-top:20px}
+.benchGrid label:not([hidden]),.benchGrid output,.benchGrid input{display:block;width:100%;accent-color:#8c5e15}
+.benchGrid input{margin:10px 0;min-height:30px}
+.extras button{margin-top:14px}
+.notebook .tools button{min-height:44px}
+.notebook #saveArt{color:var(--black)}
+@media(max-width:760px){.benchGrid,.notebook{grid-template-columns:1fr;gap:20px}.bench button{font-size:16px;padding:9px 13px}.paper{aspect-ratio:1.1}.paper .drawing{width:77%;margin:auto}.benchGrid .field{aspect-ratio:1.25}.deskBody{gap:15px}.lightDesk .fMeta,.deskBar span{font-size:13px}.fTitle{margin-top:6px}}

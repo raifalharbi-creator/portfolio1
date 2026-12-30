@@ -1,0 +1,28 @@
+@keyframes circleTurn{to{rotate:360deg}}
+.mast .sun>path:first-child{animation:circleTurn 30s linear infinite;transform-origin:20px 20px}
+.glance path{transform-origin:20px 17px;animation:blink 5.8s infinite}
+@keyframes blink{0%,56%,60%,100%{transform:scaleY(1)}58%{transform:scaleY(.05)}}
+.hero .scriptLine path{animation-duration:.21s;animation-timing-function:linear;animation-delay:calc(.08s + var(--n)*1.54s / var(--count))}
+.cover>div{position:relative}
+.cover .motionLayer{position:absolute;top:0;left:12%;width:76%;pointer-events:none;overflow:hidden;border-radius:10px}
+.mark .waterMap{position:absolute;width:0;height:0;overflow:hidden}
+body:not(.quiet) .signature .mark canvas{filter:url(#goldWave)}
+.motionSwitch{position:fixed;bottom:17px;right:17px;width:40px;height:40px;z-index:40;background:#fffaf0ed;border:1px solid #49381738;border-radius:50%;color:#433520;font:18px I;cursor:pointer}
+.motionSwitch:hover{background:#ffcd29}
+body.quiet *,body.quiet *::after,body.quiet *::before{animation:none!important;transition:none!important}
+body.quiet .ripple{display:none}
+html:has(body.quiet){scroll-behavior:auto}
+@media(max-width:620px){.cover .motionLayer{width:86%;left:7%}}
+html:has(body.quiet)::view-transition-new(root),html:has(body.quiet)::view-transition-old(root),body.quiet *::before,body.quiet *::after{animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-group(root){animation-duration:.48s}
+ ::view-transition-old(root){animation:none;opacity:0}
+ ::view-transition-new(root){mix-blend-mode:normal;transform-origin:50% 50%;animation:unfold .48s cubic-bezier(.18,.8,.24,1) both}
+ @keyframes unfold{
+  from{transform:skewX(-22deg) scaleY(.035)}
+  to{transform:skewX(0) scaleY(1)}
+ }
+}
+html:has(body.quiet)::view-transition-old(root){opacity:0}
+body.quiet .motionToggle,body.quiet .motionLayer,body.quiet .iphone svg g[clip-path]>:not(image){display:none}
