@@ -50,22 +50,23 @@ function sunshine(){
 document.addEventListener('DOMContentLoaded',()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const mouse=matchMedia('(hover:hover) and (pointer:fine)')
- const drop=document.createElement('div')
- drop.id='honey';drop.setAttribute('aria-hidden','true')
- drop.innerHTML='<svg viewBox="0 0 34 38"><path d="M3 2C3 2 1 22 8 29C19 41 38 27 27 14Q20 7 3 2Z" fill="#ffce26" stroke="#33240c" stroke-width="1.7"/><path d="M12 16v3m8-4v3m-7 5q4 4 8-1" fill="none" stroke="#33240c" stroke-width="2" stroke-linecap="round"/><path d="M7 8l4 2" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>'
- document.body.append(drop)
- const hide=()=>document.documentElement.classList.remove('hasHoney')
- document.addEventListener('pointermove',e=>{
-   if(!mouse.matches||document.body.classList.contains("quiet")||reduced.matches||e.pointerType!=='mouse'||e.target.closest('input,textarea,dialog,[contenteditable]'))return hide()
-   document.documentElement.classList.add('hasHoney')
-   drop.style.transform='translate3d('+(e.clientX-3)+'px,'+(e.clientY-2)+'px,0)'
-   drop.classList.toggle('happy',!!e.target.closest('a,button,summary,[role=button],.stage'))
- })
- document.documentElement.addEventListener('pointerleave',hide)
- window.addEventListener('blur',hide)
- reduced.addEventListener('change',hide)
+ // Native cursor images stay aligned even while the main thread is busy.
+ const artwork='<path d="M3 2C3 2 1 22 8 29C19 41 38 27 27 14Q20 7 3 2Z" fill="#ffce26" stroke="#33240c" stroke-width="1.7"/><path d="M12 16v3m8-4v3m-7 5q4 4 8-1" fill="none" stroke="#33240c" stroke-width="2" stroke-linecap="round"/><path d="M7 8l4 2" stroke="white" stroke-width="3" stroke-linecap="round"/>'
+ function cursorImage(transform){
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g transform="'+transform+'">'+artwork+'</g></svg>'
+  return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'") 3 2'
+ }
+ const style=document.createElement('style')
+ style.textContent=`@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+   body:not(.quiet){cursor:${cursorImage('translate(1 .5) scale(.76)')},auto}
+   body:not(.quiet) :is(a,button:enabled,summary,[role=button],.stage):not(dialog *){
+     cursor:${cursorImage('translate(3 2) rotate(-14) scale(.88) translate(-3 -2)')},pointer
+   }
+   body:not(.quiet) :is(input,textarea,[contenteditable],dialog){cursor:auto}
+ }`
+ document.head.append(style)
  document.addEventListener('pointerdown',e=>{
-  if(!document.documentElement.classList.contains('hasHoney'))return
+  if(!mouse.matches||reduced.matches||e.pointerType!=='mouse'||document.body.classList.contains('quiet')||e.target.closest('input,textarea,dialog,[contenteditable]'))return
   const ring=document.createElement('b');ring.className='ripple';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'
   document.body.append(ring);setTimeout(()=>ring.remove(),660)
  })
